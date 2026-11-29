@@ -1,5 +1,6 @@
 import csv
 import sqlite3
+from pathlib import Path
 
 with sqlite3.connect("data/raw/airbnb.sqlite") as conn:
 
@@ -24,6 +25,8 @@ with sqlite3.connect("data/raw/airbnb.sqlite") as conn:
     if len(rows) != 44080 or len(headers) != 7:
         raise ValueError("Dimensionalidade inesperada.")
 
+    Path("data/processed").mkdir(parents=True, exist_ok=True)
+    
     with open(
         "data/processed/listings_clean.csv",
         "w",

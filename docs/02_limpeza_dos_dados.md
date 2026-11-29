@@ -82,4 +82,4 @@ A preparação resultou em uma tabela analítica com 44.080 registros e 7 coluna
 
 Os valores ausentes foram preservados, os atributos numéricos foram transformados e os identificadores pessoais originais foram removidos da tabela analítica.
 
-O dataset preparado será exportado para `data/processed/listings_clean.csv`, mediante validação final dos tipos numéricos e da dimensionalidade.
+O dataset preparado foi exportado para `data/processed/listings_clean.csv`, após a validação dos tipos numéricos e da dimensionalidade.
