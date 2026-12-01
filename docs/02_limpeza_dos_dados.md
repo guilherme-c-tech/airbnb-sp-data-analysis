@@ -2,48 +2,63 @@
 
 ## 1. Objetivo
 
-Preparar uma tabela adequada para responder às cinco perguntas de negócio definidas no microprojeto, tratando os problemas identificados durante o perfilamento, convertendo os atributos numéricos e minimizando a exposição de dados pessoais.
+Preparar uma base que permita responder às cinco perguntas da [Tarefa 1](01_perfil_dos_dados.md), tratando os problemas de qualidade identificados e mantendo apenas os atributos necessários à análise.
 
-A limpeza foi realizada utilizando SQL no SQLite, preservando integralmente a tabela original `listings_raw`.
+A transformação é executada no SQLite por meio de [`01_data_cleaning.sql`](../sql/01_data_cleaning.sql). As consultas de conferência estão em [`02_data_validation.sql`](../sql/02_data_validation.sql).
 
-## 2. Quadro de decisões de limpeza
+## 2. Decisões de limpeza
 
 | Código | Problema | Registros afetados | Regra aplicada | Justificativa |
 |---|---|---:|---|---|
-| PQ-01 | Preços ausentes | 1.539 | Converter valores vazios em NULL utilizando TRIM e NULLIF. | Preservar os anúncios para outras análises sem introduzir preços fictícios. |
-| PQ-02 | Notas gerais ausentes | 5.810 | Converter valores vazios em NULL utilizando TRIM e NULLIF. | Evitar interpretar a ausência de avaliação como uma nota igual a zero. |
-| PQ-03 | Preços com formatação monetária textual | 42.541 | Remover símbolos monetários e separadores de milhares utilizando REPLACE e converter os valores para REAL utilizando CAST. | Permitir operações matemáticas e agregações sobre os preços. |
+| PQ-01 | Preços ausentes | 1.539 | Converter valores vazios em `NULL` com `TRIM` e `NULLIF`. | Manter os anúncios nas demais análises sem imputar preços. |
+| PQ-02 | Notas gerais ausentes | 5.810 | Converter valores vazios em `NULL` com `TRIM` e `NULLIF`. | Não confundir ausência de avaliação com nota zero. |
+| PQ-03 | Preços com formatação monetária textual | 42.541 | Remover `$` e vírgulas com `REPLACE` e converter para `REAL` com `CAST`. | Permitir cálculos e agregações numéricas. |
 
-Nenhum registro foi excluído durante a limpeza.
+Não houve exclusão de registros. Cada análise utiliza seus próprios critérios de elegibilidade.
 
 ## 3. Transformações complementares
 
-- Conversão das notas gerais para REAL.
-- Conversão das quantidades de avaliações para INTEGER.
-- Remoção de espaços nas extremidades dos atributos utilizados.
-- Criação da coluna `host_listing_count`, contendo a quantidade de anúncios de cada anfitrião no dataset.
-- Criação da coluna `multi_listing_host`, indicando se o anfitrião possui mais de um anúncio.
-- Remoção dos identificadores originais, nomes, URLs, biografias, coordenadas e demais atributos desnecessários para a análise.
+Além das regras anteriores, o SQL remove espaços nas extremidades dos atributos utilizados, converte `review_scores_rating` para `REAL` e `number_of_reviews` para `INTEGER`. Os atributos `neighbourhood_cleansed` e `review_scores_rating` passam a ser chamados de `neighbourhood` e `rating`.
 
-Os identificadores de anfitriões foram utilizados exclusivamente no processamento local e não fazem parte da tabela analítica.
+### Classificação dos anfitriões
 
-A classificação de múltiplos anúncios considera o conjunto completo de anúncios de São Paulo presente na coleta, independentemente de filtros posteriores do dashboard.
+O agrupamento por `host_id` gera a quantidade de anúncios de cada anfitrião (`host_listing_count`). Um `LEFT JOIN` associa essa contagem aos registros originais, preservando os anúncios mesmo que o anfitrião não possa ser identificado.
+
+| `multi_listing_host` | Significado |
+|---|---|
+| `0` | Um anúncio no dataset. |
+| `1` | Mais de um anúncio no dataset. |
+| `NULL` | Classificação indisponível. |
+
+Não existem classificações indisponíveis na coleta analisada. A classificação é calculada sobre toda a base de São Paulo e permanece fixa quando os filtros do relatório são alterados. Ela não indica quantos imóveis distintos o anfitrião possui.
+
+### Preservação da origem
+
+O script utiliza uma transação e recria `listings_clean` com `DROP TABLE IF EXISTS` e `CREATE TABLE AS SELECT`, sem alterar `listings_raw`. A transformação pode ser repetida sobre a mesma base bruta.
 
 ## 4. Estrutura da tabela analítica
 
-**Tabela:** `listings_clean`.
+**Tabela:** `listings_clean` — um registro por anúncio da base original.
 
 | Coluna | Tipo lógico | Descrição |
 |---|---|---|
-| `room_type` | TEXT | Tipo de acomodação. |
-| `neighbourhood` | TEXT | Bairro conforme classificação da fonte. |
-| `price` | REAL | Preço numérico do anúncio. |
-| `rating` | REAL | Nota geral do anúncio. |
-| `number_of_reviews` | INTEGER | Quantidade de avaliações. |
-| `host_listing_count` | INTEGER | Quantidade de anúncios do anfitrião no dataset. |
-| `multi_listing_host` | INTEGER | Indicador binário de anfitriões com múltiplos anúncios. |
+| `room_type` | `TEXT` | Tipo de acomodação. |
+| `neighbourhood` | `TEXT` | Bairro conforme a fonte. |
+| `price` | `REAL` | Preço anunciado por diária. |
+| `rating` | `REAL` | Nota geral do anúncio. |
+| `number_of_reviews` | `INTEGER` | Quantidade de avaliações. |
+| `host_listing_count` | `INTEGER` | Quantidade de anúncios do anfitrião no dataset. |
+| `multi_listing_host` | `INTEGER` | Indicador de anfitrião com múltiplos anúncios. |
+
+### Tipagem no SQLite
+
+Os tipos da tabela acima são lógicos. Como `listings_clean` é criada por `CREATE TABLE AS SELECT`, algumas colunas não possuem tipo declarado no esquema. `PRAGMA table_info` registra `REAL` para `price` e `rating`, `INT` para `number_of_reviews` e nenhum tipo declarado para as demais colunas.
+
+A verificação numérica utiliza `TYPEOF()` para examinar as classes de armazenamento dos valores. Preços e notas admitem `NULL`; as três colunas inteiras são validadas como `integer` para esta coleta.
 
 ## 5. Validação das transformações
+
+### Reconciliação da base
 
 | Indicador | Antes | Depois |
 |---|---:|---:|
@@ -55,7 +70,7 @@ A classificação de múltiplos anúncios considera o conjunto completo de anún
 | Notas ausentes | 5.810 | 5.810 |
 | Registros excluídos | — | 0 |
 
-### Verificações complementares
+### Verificações de qualidade
 
 | Verificação | Registros afetados |
 |---|---:|
@@ -68,18 +83,54 @@ A classificação de múltiplos anúncios considera o conjunto completo de anún
 | Anfitriões não identificados | 0 |
 | Quantidades de avaliações desconhecidas | 0 |
 
-Os testes realizados confirmam a adequação estrutural dos valores às transformações propostas, mas não garantem a exatidão das informações fornecidas pela fonte.
+A conferência adicional de 2026-12-01, realizada no encerramento da T4, retornou:
+
+| Verificação | Resultado |
+|---|---:|
+| Tipos de acomodação ausentes | 0 |
+| Bairros ausentes | 0 |
+| Notas preenchidas fora do intervalo de 1 a 5 | 0 |
+| Indicadores multi-host nulos ou fora do domínio binário | 0 |
+| Integridade do SQLite (`PRAGMA quick_check`) | OK |
+
+Esses testes avaliam a estrutura e os domínios definidos para a análise, não a exatidão das informações fornecidas pela fonte.
 
 ## 6. Privacidade e rastreabilidade
 
-A preparação dos dados seguiu o princípio de minimização, mantendo somente os atributos necessários à análise.
+A base analítica não contém os identificadores originais de anúncios e anfitriões, nomes, URLs, biografias ou coordenadas. `host_id` é utilizado no processamento local para derivar a classificação e não integra a saída.
 
-Os dados brutos permanecem preservados localmente. As consultas de limpeza permitem reproduzir a criação da tabela analítica a partir da tabela original.
+Os dados brutos são mantidos localmente e não são versionados no Git. A origem, as datas e os hashes de referência estão em [Fontes dos dados](fontes.md).
 
-## 7. Conclusão
+A remoção desses atributos reduz a exposição de informações desnecessárias, mas não constitui uma garantia formal de anonimização.
 
-A preparação resultou em uma tabela analítica com 44.080 registros e 7 colunas, preservando 100% dos anúncios e reduzindo a quantidade de atributos em 92,22%.
+## 7. Exportação da base analítica
 
-Os valores ausentes foram preservados, os atributos numéricos foram transformados e os identificadores pessoais originais foram removidos da tabela analítica.
+O script [`export_data.py`](../scripts/export_data.py) valida as classes de armazenamento numéricas e a dimensionalidade esperada antes de exportar `listings_clean`.
 
-O dataset preparado foi exportado para `data/processed/listings_clean.csv`, após a validação dos tipos numéricos e da dimensionalidade.
+| Propriedade | Valor |
+|---|---|
+| Arquivo | `data/processed/listings_clean.csv` |
+| Formato | CSV |
+| Codificação | UTF-8 com BOM (`utf-8-sig`) |
+| Registros | 44.080 |
+| Colunas | 7 |
+| Cabeçalho | Presente |
+
+### Correspondência SQLite–CSV
+
+Em 2026-12-01, os valores exportados foram comparados com a tabela analítica, considerando a representação textual de cada registro e sua multiplicidade, sem depender da ordem das linhas.
+
+| Indicador | Resultado |
+|---|---|
+| Cabeçalhos iguais | Sim |
+| Registros no SQLite | 44.080 |
+| Registros no CSV | 44.080 |
+| Registros ausentes no CSV | 0 |
+| Registros excedentes no CSV | 0 |
+| Correspondência integral dos registros | Confirmada |
+
+A verificação confirma a correspondência entre a tabela e o CSV atuais. A reprodução do pipeline em um ambiente limpo ainda será testada na T5.
+
+## 8. Conclusão
+
+A tabela analítica preserva todos os 44.080 anúncios e reduz a quantidade de atributos de 90 para 7 (92,22%). O CSV exportado é a entrada do Power BI, conforme descrito na [Tarefa 3 — Análise de negócio](03_analise_de_negocio.md).

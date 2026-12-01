@@ -1,4 +1,4 @@
--- Microprojeto: Airbnb São Paulo
+-- Projeto: Airbnb São Paulo
 -- Tarefa 3: Análise de negócio e conferência independente
 -- Fonte: listings_clean
 -- Destino: Resultados analíticos para conferência com o Power BI
@@ -62,6 +62,7 @@ SELECT
         (SELECT COUNT(*) FROM listings_clean), 2
     ) AS percentual
 FROM listings_clean
+WHERE neighbourhood IS NOT NULL
 GROUP BY neighbourhood
 ORDER BY total DESC, neighbourhood ASC
 LIMIT 10;

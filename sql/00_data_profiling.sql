@@ -1,4 +1,4 @@
--- Microprojeto: Airbnb São Paulo
+-- Projeto: Airbnb São Paulo
 -- Tarefa 1: Carga e perfil dos dados
 -- Fonte: listings_raw
 -- Destino: Resultados do perfilamento

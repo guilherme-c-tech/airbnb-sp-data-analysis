@@ -1,49 +1,55 @@
 # Tarefa 3 — Análise de negócio
 
-## Planejamento analítico
+## 1. Objetivo
 
-### Pergunta 1 — Distribuição dos tipos de quarto
+Responder às cinco perguntas da [Tarefa 1](01_perfil_dos_dados.md) usando a base preparada na [Tarefa 2](02_limpeza_dos_dados.md). Os cálculos em DAX são conferidos de forma independente com SQL no SQLite. A unidade de análise é o anúncio presente na coleta de São Paulo, realizada entre 2026-09-16 e 2026-09-19.
+
+## 2. Planejamento analítico
+
+### P1 — Distribuição dos tipos de acomodação
 
 - **Métrica:** quantidade e percentual de anúncios.
-- **Dimensão e filtros:** tipo de quarto, considerando inicialmente todos os anúncios.
+- **Dimensão e filtros:** tipo de acomodação, considerando inicialmente todos os anúncios.
 - **Medida:** contar os anúncios de cada categoria e dividir pelo total de anúncios.
 - **Visual:** gráfico de barras horizontais com quantidade e participação percentual.
 
-### Pergunta 2 — Preço médio por bairro
+### P2 — Preço médio por bairro
 
 - **Métrica:** preço médio dos anúncios.
 - **Dimensão e filtros:** bairros com pelo menos 30 anúncios e preço médio disponível, destacando os dez mais caros e os dez mais baratos.
 - **Medida:** somar os preços válidos de cada bairro e dividir pela quantidade de anúncios com preço preenchido.
 - **Visual:** dois gráficos de barras horizontais, representando os bairros mais caros e os mais baratos.
 
-### Pergunta 3 — Bairros com mais anúncios
+### P3 — Bairros com mais anúncios
 
 - **Métrica:** quantidade e participação percentual de anúncios.
 - **Dimensão e filtros:** dez bairros com maior quantidade de anúncios.
 - **Medida:** contar os anúncios de cada bairro e dividir pela quantidade total de anúncios, sem restringir o denominador aos dez bairros.
 - **Visual:** gráfico de barras horizontais, ordenado pela quantidade de anúncios.
 
-### Pergunta 4 — Concentração de anúncios por anfitrião
+### P4 — Concentração de anúncios por anfitrião
 
 - **Métrica:** percentual de anúncios pertencentes a anfitriões com múltiplos anúncios.
 - **Dimensão e filtros:** classificação de anfitriões com um ou múltiplos anúncios no dataset de São Paulo.
 - **Medida:** dividir a quantidade de anúncios com `multi_listing_host = 1` pela quantidade total de anúncios. A unidade de análise é o anúncio, não o anfitrião.
 - **Visual:** gráfico de rosca representando a participação das duas categorias.
 
-### Pergunta 5 — Nota média por tipo de quarto
+### P5 — Nota média por tipo de acomodação
 
 - **Métrica:** nota média geral e quantidade de anúncios excluídos do cálculo.
-- **Dimensão e filtros:** tipo de quarto, considerando na média somente anúncios com mais de zero avaliações e nota válida.
+- **Dimensão e filtros:** tipo de acomodação, considerando na média somente anúncios com mais de zero avaliações e nota válida.
 - **Medida:** somar as notas dos anúncios elegíveis e dividir pela quantidade desses anúncios. Contabilizar separadamente os registros excluídos.
-- **Visual:** gráfico de colunas para as notas médias e cartão para a quantidade de anúncios excluídos.
+- **Visual:** gráfico de colunas para as notas médias, acompanhado da contagem de anúncios excluídos.
 
-## Implementação analítica
+## 3. Implementação analítica
 
-A análise foi desenvolvida no Power BI a partir do arquivo `data/processed/listings_clean.csv`, gerado pelo SQLite e exportado pelo script [`export_data.py`](../scripts/export_data.py). A tabela analítica contém 44.080 anúncios e sete atributos, conforme documentado na [Tarefa 2](02_limpeza_dos_dados.md).
+### Preparação do modelo
+
+O Power BI consome `data/processed/listings_clean.csv`, produzido pelo script [`export_data.py`](../scripts/export_data.py). O arquivo contém 44.080 anúncios e sete atributos de origem. A conferência integral entre o CSV e o SQLite está registrada na [Tarefa 2](02_limpeza_dos_dados.md).
 
 Na importação, a conversão de tipos foi realizada com a localidade `en-US` no Power Query para interpretar corretamente os pontos decimais presentes no CSV. Os campos `price` e `rating` foram definidos como números decimais; `number_of_reviews`, `host_listing_count` e `multi_listing_host`, como números inteiros; e os campos categóricos, como texto.
 
-As expressões abaixo documentam a lógica das medidas utilizadas na análise. Os resultados desta etapa correspondem à visualização inicial, sem segmentações adicionais.
+O modelo utiliza a tabela `listings_clean` e a tabela `Medidas`, destinada à organização das medidas DAX. As expressões a seguir registram os cálculos analíticos; os resultados são do estado geral, sem filtros. Os refinamentos de apresentação estão na [Tarefa 4](04_dashboard.md).
 
 ### Medida base
 
@@ -53,7 +59,7 @@ Total Anúncios = COUNTROWS(listings_clean)
 
 A unidade de análise é o anúncio. A medida é reutilizada nos cálculos de contagem e participação percentual.
 
-### P1 — Distribuição dos tipos de quarto
+### P1 — Distribuição dos tipos de acomodação
 
 ```dax
 % Anúncios por Tipo =
@@ -66,7 +72,7 @@ DIVIDE(
 )
 ```
 
-A medida remove o filtro de tipo de quarto do denominador, preservando o contexto dos demais atributos. O gráfico de barras utiliza `room_type` como dimensão, `[Total Anúncios]` como valor e a participação percentual nas dicas de ferramentas.
+O denominador remove o filtro de `room_type` para representar a participação da categoria entre todos os tipos de acomodação no recorte geográfico. O gráfico usa `[Total Anúncios]` como valor e `[% Anúncios por Tipo]` nos rótulos e nas dicas de ferramenta da versão final.
 
 | Tipo de acomodação | Anúncios | Participação |
 |---|---:|---:|
@@ -140,9 +146,9 @@ RETURN
 
 O limite de 30 registros considera todos os anúncios do bairro, enquanto a média considera somente os preços preenchidos. Bairros sem preço médio disponível não participam do ranking. O desempate utiliza o nome do bairro em ordem crescente. Os rankings utilizam o valor médio antes do arredondamento.
 
-Foram identificados 69 bairros elegíveis. Os dois gráficos de barras apresentam os dez maiores e os dez menores preços médios anunciados.
+Há 69 bairros elegíveis no estado geral, quantidade reconfirmada em 2026-12-01. Os dois gráficos usam a mesma escala horizontal na versão final, permitindo comparar os extremos.
 
-**Dez maiores preços médios**
+#### Dez maiores preços médios
 
 | Posição | Bairro | Anúncios | Preço médio (R$) |
 |---:|---|---:|---:|
@@ -157,7 +163,7 @@ Foram identificados 69 bairros elegíveis. Os dois gráficos de barras apresenta
 | 9 | Vila Andrade | 240 | 618,74 |
 | 10 | Jardim Sao Luis | 74 | 606,02 |
 
-**Dez menores preços médios**
+#### Dez menores preços médios
 
 | Posição | Bairro | Anúncios | Preço médio (R$) |
 |---:|---|---:|---:|
@@ -189,7 +195,7 @@ DIVIDE(
 )
 ```
 
-O gráfico de barras utiliza um filtro Top N de dez bairros por `[Total Anúncios]`, ordenado por quantidade decrescente. A participação percentual utiliza o total de anúncios da base no contexto dos demais filtros, e não a soma das dez barras exibidas.
+O percentual utiliza o total municipal de anúncios no recorte de acomodação, não a soma das dez barras. O filtro Top N nativo da implementação inicial foi substituído por `[Total Anúncios Top 10]` para resolver empates na décima posição. A medida final, com desempate pelo nome e exclusão de bairros em branco, está na [Tarefa 4](04_dashboard.md). Quantidades e percentuais são exibidos nos rótulos.
 
 | Posição | Bairro | Anúncios | Participação |
 |---:|---|---:|---:|
@@ -250,7 +256,7 @@ DIVIDE(
 )
 ```
 
-A expressão percentual remove os filtros referentes à classificação do anfitrião para evitar que o cálculo fique restrito a uma fatia da rosca. A mesma lógica pode ser expressa reutilizando `[Anúncios Multi-Host]` no numerador e removendo os filtros de classificação antes da sua avaliação. O gráfico utiliza `Tipo Anfitrião` na legenda, `[Total Anúncios]` nos valores e o percentual Multi-Host no centro.
+O cálculo remove os filtros de classificação do anfitrião para não ficar restrito a uma fatia da rosca. A lógica também pode ser expressa reutilizando `[Anúncios Multi-Host]` no numerador após remover o filtro de classificação. A rosca usa `Tipo Anfitrião` na legenda, `[Total Anúncios]` nos valores e `[% Anúncios Multi-Host]` no centro. A classificação é fixa, conforme as regras da [Tarefa 2](02_limpeza_dos_dados.md).
 
 | Classificação | Anúncios | Participação |
 |---|---:|---:|
@@ -260,7 +266,7 @@ A expressão percentual remove os filtros referentes à classificação do anfit
 
 **Conclusão:** 74,10% dos anúncios pertencem a anfitriões com mais de um anúncio na coleta de São Paulo. Essa participação não corresponde ao percentual de anfitriões nem demonstra, isoladamente, que eles sejam empresas ou operadores profissionais.
 
-### P5 — Nota média por tipo de quarto
+### P5 — Nota média por tipo de acomodação
 
 ```dax
 Nota Média =
@@ -289,7 +295,7 @@ Anúncios Excluídos =
 
 Foram considerados os anúncios com pelo menos uma avaliação e nota geral entre 1 e 5, inclusive. A média atribui o mesmo peso a cada anúncio elegível, independentemente da quantidade de avaliações recebidas.
 
-O gráfico de colunas apresenta a média por `room_type`, com escala de 0 a 5. O cartão apresenta a quantidade de anúncios excluídos do cálculo, sem excluir registros da tabela analítica.
+O gráfico apresenta a média por `room_type`, com eixo partindo de zero e margem acima de cinco para acomodar os rótulos. A escala válida das notas continua de 1 a 5. A contagem de excluídos passou do cartão inicialmente previsto para o subtítulo dinâmico. As dicas de ferramenta incluem `[Anúncios Elegíveis]` e `[Anúncios Excluídos]`. Nenhuma dessas exclusões remove registros da tabela analítica.
 
 | Tipo de acomodação | Nota média | Anúncios elegíveis (SQL) |
 |---|---:|---:|
@@ -307,9 +313,9 @@ O gráfico de colunas apresenta a média por `room_type`, com escala de 0 a 5. O
 
 **Conclusão:** as notas médias observadas variam entre 4,72 e 4,78. Quartos compartilhados apresentam a menor média arredondada, mas a diferença é pequena e as quantidades de anúncios elegíveis variam substancialmente entre categorias. Não foi realizado teste de significância estatística.
 
-## Validação independente dos resultados
+## 4. Validação independente dos resultados
 
-As consultas do arquivo [`03_business_analysis.sql`](../sql/03_business_analysis.sql) foram executadas no SQLite sobre `listings_clean`, independentemente dos cálculos DAX. A conferência compara os valores exibidos no Power BI, incluindo as dicas de ferramentas das perguntas 1 e 3, com os resultados SQL da mesma base. Os percentuais e médias foram comparados com duas casas decimais.
+As consultas de [`03_business_analysis.sql`](../sql/03_business_analysis.sql) foram executadas no SQLite sobre `listings_clean` e comparadas aos valores apresentados no Power BI durante a T3, incluindo as dicas de ferramenta de P1 e P3. Percentuais e médias foram conferidos com duas casas decimais.
 
 | Pergunta | Indicadores conferidos | SQLite | Power BI | Resultado |
 |---|---|---|---|---|
@@ -319,20 +325,17 @@ As consultas do arquivo [`03_business_analysis.sql`](../sql/03_business_analysis
 | P4 | Contagens e participação por classificação | 32.664 (74,10%); 11.416 (25,90%) | Mesmos valores | Coincidente |
 | P5 | Notas médias por categoria e total de excluídos | 4,78; 4,78; 4,78; 4,72; 5.810 excluídos | Mesmos valores | Coincidente |
 
-Não foram identificadas divergências nos indicadores conferidos, considerando a precisão exibida. As contagens de apoio, como os anúncios elegíveis por tipo de quarto e o total agregado dos dez bairros, foram obtidas a partir das consultas SQL. A validação demonstra a consistência entre os dois métodos de cálculo para a coleta analisada; não demonstra a exatidão da fonte nem constitui auditoria externa.
+Não houve divergências na precisão exibida. As contagens de apoio (anúncios elegíveis por categoria e total dos dez bairros) foram obtidas por SQL. Esta conferência verifica a consistência entre os cálculos, não a exatidão da fonte. Os testes com filtros estão na [Tarefa 4](04_dashboard.md).
 
-## Limitações metodológicas
+## 5. Limitações metodológicas
 
-- A análise representa uma coleta pontual do Inside Airbnb; não permite inferir sazonalidade, tendências históricas ou a totalidade do mercado de hospedagem da cidade. A data efetiva da coleta é registrada em [`fontes.md`](fontes.md).
-
+- A coleta de 2026-09-16 a 2026-09-19 representa um único recorte temporal. Não permite inferir sazonalidade, tendências históricas ou a totalidade do mercado de hospedagem. As datas e a origem estão em [`fontes.md`](fontes.md).
 - O campo `price` representa preço anunciado, não valor efetivamente pago, receita, ocupação ou tarifa final de uma reserva. O símbolo monetário foi removido na limpeza; a interpretação em reais segue a identificação BRL observada nas informações auxiliares de cotação da fonte.
 - Os 1.539 anúncios sem preço foram preservados na base, mas não participam da média de preços. O mínimo de 30 anúncios por bairro não garante 30 preços disponíveis nem representatividade estatística.
 - A comparação de preços não controla composição dos tipos de acomodação, capacidade, qualidade, localização ou valores extremos.
 - A classificação Multi-Host refere-se aos anúncios do mesmo anfitrião no dataset de São Paulo, não ao seu patrimônio nem à sua atividade em outras localidades.
 - As notas são médias não ponderadas das avaliações gerais dos anúncios elegíveis. Os 5.810 excluídos não atendem ao conjunto de condições da análise; a contagem não deve ser interpretada automaticamente como quantidade de anúncios que nunca receberam avaliações.
 
-## Conclusão da etapa
+## 6. Conclusão
 
-As cinco perguntas de negócio foram respondidas por meio de medidas DAX e visualizações no Power BI, com conferência independente em SQLite. O planejamento, os critérios de cálculo, os resultados e as limitações estão documentados para permitir a reprodução e interpretação da análise.
-
-A próxima etapa consiste em organizar os visuais em um dashboard, aplicar filtros interativos e apresentar as principais conclusões e limitações de forma consistente.
+As cinco perguntas foram respondidas com cálculos em DAX e conferência independente em SQLite. Os resultados descrevem a oferta observada, não reservas, receita ou demanda. A organização dos visuais, as interações e as verificações funcionais estão na [Tarefa 4 — Dashboard e validação funcional](04_dashboard.md).

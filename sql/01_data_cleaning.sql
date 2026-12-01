@@ -1,4 +1,4 @@
--- Microprojeto: Airbnb São Paulo
+-- Projeto: Airbnb São Paulo
 -- Tarefa 2: Limpeza e transformação dos dados
 -- Fonte: listings_raw
 -- Destino: listings_clean

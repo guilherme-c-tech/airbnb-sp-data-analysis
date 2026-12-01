@@ -26,7 +26,7 @@ with sqlite3.connect("data/raw/airbnb.sqlite") as conn:
         raise ValueError("Dimensionalidade inesperada.")
 
     Path("data/processed").mkdir(parents=True, exist_ok=True)
-    
+
     with open(
         "data/processed/listings_clean.csv",
         "w",

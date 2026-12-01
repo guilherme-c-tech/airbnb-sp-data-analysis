@@ -1,15 +1,17 @@
+
 # Fontes dos dados
 
-## Inside Airbnb
+## 1. Identificação da fonte
 
-- **Página:** https://insideairbnb.com/get-the-data/
-- **Licença informada:** CC BY 4.0
-- **Crédito:** Fonte: Inside Airbnb (insideairbnb.com)
-- **Cidade:** São Paulo, Brasil
-- **Data de referência da extração:** 2026-09-14
-- **Data da coleta:** a confirmar pelo campo `last_scraped`.
+- **Fonte:** Inside Airbnb.
+- **Página oficial:** https://insideairbnb.com/get-the-data/
+- **Licença informada pela fonte:** CC BY 4.0.
+- **Crédito:** Inside Airbnb (insideairbnb.com).
+- **Localidade:** São Paulo, Brasil.
+- **Data de referência do dataset:** 2026-09-14.
+- **Intervalo efetivo de coleta:** 2026-09-16 a 2026-09-19.
 
-## Dataset
+## 2. Características do dataset
 
 | Propriedade | Valor |
 |---|---|
@@ -19,17 +21,68 @@
 | Codificação | UTF-8 |
 | Registros | 44.080 |
 | Colunas | 90 |
+| Granularidade | Um registro por anúncio |
+| Identificador original | `id` |
 
-## Verificação de integridade (SHA-256)
+A base representa uma coleta pontual dos anúncios disponibilizados pelo Inside Airbnb para São Paulo.
 
-**Arquivo compactado:**
+## 3. Período de coleta
 
-`37890e60aef92a54744ae6bb499568f428b75ed45b64fb8daae2cbaa9546c94b`
+As datas efetivas de coleta foram verificadas por meio do atributo `last_scraped`, presente na tabela `listings_raw`.
 
-**Arquivo descompactado:**
+| Data de coleta | Registros |
+|---|---:|
+| 2026-09-16 | 25.128 |
+| 2026-09-17 | 18.929 |
+| 2026-09-19 | 23 |
+| **Total** | **44.080** |
 
-`cdacfe3afc5c687a67f8084cf2d585113f3c811406d8e0491e0b5fb22ee43af8`
+Consulta utilizada para verificar a distribuição temporal dos registros:
 
-## Escopo
+```sql
+SELECT
+    last_scraped,
+    COUNT(*) AS total_records
+FROM listings_raw
+GROUP BY last_scraped
+ORDER BY last_scraped;
+```
 
-O projeto utiliza exclusivamente os dados de anúncios do Airbnb em São Paulo. Os datasets de calendário, avaliações individuais e informações geográficas não fazem parte da análise.
+A data de referência do dataset não corresponde necessariamente à data efetiva de coleta de cada anúncio.
+
+Embora os registros apresentem três datas distintas de coleta, a base constitui um único recorte temporal, não uma série histórica.
+
+## 4. Verificação de integridade
+
+A integridade dos arquivos de origem foi verificada utilizando o algoritmo SHA-256.
+
+### Arquivo compactado
+
+`data/raw/listings.csv.gz`
+
+```text
+37890e60aef92a54744ae6bb499568f428b75ed45b64fb8daae2cbaa9546c94b
+```
+
+### Arquivo descompactado
+
+`data/raw/listings.csv`
+
+```text
+cdacfe3afc5c687a67f8084cf2d585113f3c811406d8e0491e0b5fb22ee43af8
+```
+
+## 5. Escopo e utilização
+
+O projeto utiliza exclusivamente o dataset de anúncios do Airbnb em São Paulo. Os datasets de calendário, avaliações individuais e informações geográficas não fazem parte da análise.
+
+Os dados brutos são mantidos localmente e não são versionados no repositório. A preparação da base analítica segue o princípio de minimização de dados, removendo identificadores originais e atributos pessoais desnecessários.
+
+Os preços analisados representam valores anunciados por diária, não necessariamente valores efetivamente pagos pelos hóspedes.
+
+## 6. Documentação relacionada
+
+- [Carga e perfil dos dados](01_perfil_dos_dados.md)
+- [Limpeza e preparação dos dados](02_limpeza_dos_dados.md)
+- [Análise de negócio](03_analise_de_negocio.md)
+- [Dashboard e validação funcional](04_dashboard.md)
