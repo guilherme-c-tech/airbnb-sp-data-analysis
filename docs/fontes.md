@@ -11,6 +11,25 @@
 - **Data de referência do dataset:** 2026-09-14.
 - **Intervalo efetivo de coleta:** 2026-09-16 a 2026-09-19.
 
+## Licença e redistribuição
+
+Os dados originais foram disponibilizados pelo Inside Airbnb
+sob a licença Creative Commons Attribution 4.0 International
+(CC BY 4.0).
+
+O conjunto de dados tratado disponibilizado neste repositório
+é derivado da coleta de São Paulo de setembro de 2026.
+
+As modificações incluem seleção de atributos, limpeza,
+conversão de tipos, remoção de identificadores diretos
+e criação de atributos derivados.
+
+- Fonte: https://insideairbnb.com/get-the-data/
+- Licença: https://creativecommons.org/licenses/by/4.0/
+
+Este projeto é independente e não possui vínculo oficial
+com o Airbnb ou o Inside Airbnb.
+
 ## 2. Características do dataset
 
 | Propriedade | Valor |
