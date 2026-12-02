@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="272" viewBox="0 0 760 272" role="img" aria-labelledby="banner-title">
+  <title id="banner-title">Airbnb · São Paulo · 2026-09</title>
+  <defs>
+    <clipPath id="banner-frame"><rect width="760" height="272" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#banner-frame)">
+    <rect width="760" height="272" fill="#22252B"/>
+    <g aria-hidden="true">
+    <path fill="#282C33" d="M505 0h255v272H442l63-64Z"/>
+    <g fill="none" stroke="#414751" stroke-width="1.5">
+      <path d="M450 244l233-116M502 273l258-129M618 274l142-71"/>
+      <path d="M562 232l100 50M623 202l146 73M666 182l100 50"/>
+    </g>
+
+    <path d="M633 70l45 -22.5h43l-45 22.5Z" fill="#505864"/>
+    <path d="M633 70h43v56h-43Z" fill="#3D434D"/>
+    <path d="M676 70l45 -22.5v56l-45 22.5Z" fill="#333841"/>
+
+    <path d="M514 72l44 -22h56l-44 22Z" fill="#59626E"/>
+    <path d="M514 72h56v88h-56Z" fill="#414852"/>
+    <path d="M570 72l44 -22v88l-44 22Z" fill="#343942"/>
+
+    <path d="M594 86l65 -32.5h73l-65 32.5Z" fill="#FF95AA"/>
+    <path d="M594 86h73v119h-73Z" fill="#D9274E"/>
+    <path d="M667 86l65 -32.5v119l-65 32.5Z" fill="#A6203F"/>
+    <path d="M605 97h51m-51 12h51m-51 12h51m-51 12h51m-51 12h51m-51 12h51m-51 12h51m-51 12h51" stroke="#FF95AA" stroke-opacity=".45"/>
+    <path d="M683 89v99m16-107v99m16-107v99" stroke="#FF95AA" stroke-opacity=".27"/>
+
+    <path d="M474 178l51 -25.5h70l-51 25.5Z" fill="#505864"/>
+    <path d="M474 178h70v45h-70Z" fill="#383E48"/>
+    <path d="M544 178l51 -25.5v45l-51 25.5Z" fill="#2F343C"/>
+    <path d="M486 188h45m-45 10h45m-45 10h45" stroke="#89929F" stroke-opacity=".55"/>
+
+    <path d="M559 195l52 -26h74l-52 26Z" fill="#676F7C"/>
+    <path d="M559 195h74v47h-74Z" fill="#4A515D"/>
+    <path d="M633 195l52 -26v47l-52 26Z" fill="#393F48"/>
+    <path d="M569 205h54m-54 10h54m-54 10h54" stroke="#A0A7B1" stroke-opacity=".65"/>
+    <path d="M665 242l67-33" fill="none" stroke="#707885" stroke-width="1.5"/>
+    <path d="M680 241l51-25" fill="none" stroke="#707885" stroke-width="1.5" opacity=".55"/>
+    </g>
+    <g font-family="Inter, Arial, sans-serif">
+      <text x="34" y="76" font-size="36" font-weight="600" fill="#FF95AA">Airbnb</text>
+      <text x="31" y="163" font-size="83" font-weight="700" letter-spacing="-3.6" fill="#F8F8FA">São Paulo</text>
+      <path d="M35 218h31" stroke="#FF385C" stroke-width="4" stroke-linecap="round"/>
+      <text x="81" y="229" font-size="30" font-weight="600" letter-spacing="1.6" fill="#F8F8FA">2026-09</text>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="758.5" height="270.5" rx="21.25" fill="none" stroke="#444A54" stroke-width="1.5"/>
+</svg>

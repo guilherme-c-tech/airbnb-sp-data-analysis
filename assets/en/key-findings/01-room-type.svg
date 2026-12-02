@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="367" viewBox="0 0 400 367" role="img" aria-labelledby="title description" xml:lang="en">
+<title id="title">Entire homes lead supply </title><desc id="description">Entire home/apt 38,071 · 86.37%. Private room 5,659 · 12.84%. Shared room 262 · 0.59%. Hotel room 88 · 0.20%. Share of all 44,080 listings.</desc>
+<style>:root{--bg:#F8F8FA;--fg:#22252B;--muted:#505864;--track:#E1E2E6;--accent:#D9274E}@media(prefers-color-scheme:dark){:root{--bg:#22252B;--fg:#F8F8FA;--muted:#BEC4CE;--track:#49505A;--accent:#FF95AA}}text{font-family:Inter,Arial,sans-serif;fill:var(--fg)}.note{fill:var(--muted)}</style>
+<rect x=".5" y=".5" width="399" height="366" rx="14" fill="var(--bg)" stroke="var(--track)"/>
+<text x="28" y="48" font-size="24" font-weight="700">Entire homes lead supply</text>
+
+<text x="28" y="81" font-size="15" class="note">Listings by room type</text>
+<text x="28" y="122" font-size="16" >Entire home/apt</text><text x="372" y="122" font-size="16" text-anchor="end" font-weight="600">38,071 · 86.37%</text><path d="M28 135h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="132.5" width="297.11280000000005" height="5" fill="var(--accent)"/>
+<text x="28" y="170" font-size="16" >Private room</text><text x="372" y="170" font-size="16" text-anchor="end" font-weight="600">5,659 · 12.84%</text><path d="M28 183h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="180.5" width="44.1696" height="5" fill="var(--accent)"/>
+<text x="28" y="218" font-size="16" >Shared room</text><text x="372" y="218" font-size="16" text-anchor="end" font-weight="600">262 · 0.59%</text><path d="M28 231h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="228.5" width="2.0296" height="5" fill="var(--accent)"/>
+<text x="28" y="266" font-size="16" >Hotel room</text><text x="372" y="266" font-size="16" text-anchor="end" font-weight="600">88 · 0.20%</text><path d="M28 279h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="276.5" width="0.688" height="5" fill="var(--accent)"/>
+<text x="28" y="320" font-size="14" class="note">Scale · 0–100%</text>
+<text x="28" y="344" font-size="15" class="note">Share of all 44,080 listings.</text>
+</svg>

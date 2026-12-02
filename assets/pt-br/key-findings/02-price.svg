@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="290" viewBox="0 0 400 290" role="img" aria-labelledby="title description" xml:lang="pt-BR">
+<title id="title">A diária varia por bairro </title><desc id="description">Morumbi R$ 1.031,91. Cachoeirinha R$ 239,33. 69 bairros com pelo menos 30 anúncios e preço médio disponível.</desc>
+<style>:root{--bg:#F8F8FA;--fg:#22252B;--muted:#505864;--track:#E1E2E6;--accent:#D9274E}@media(prefers-color-scheme:dark){:root{--bg:#22252B;--fg:#F8F8FA;--muted:#BEC4CE;--track:#49505A;--accent:#FF95AA}}text{font-family:Inter,Arial,sans-serif;fill:var(--fg)}.note{fill:var(--muted)}</style>
+<rect x=".5" y=".5" width="399" height="289" rx="14" fill="var(--bg)" stroke="var(--track)"/>
+<text x="28" y="48" font-size="24" font-weight="700">A diária varia por bairro</text>
+
+<text x="28" y="81" font-size="15" class="note">Maior e menor média anunciada</text>
+<text x="28" y="122" font-size="16" >Morumbi</text><text x="372" y="122" font-size="16" text-anchor="end" font-weight="600">R$ 1.031,91</text><path d="M28 135h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="132.5" width="295.8142" height="5" fill="var(--accent)"/>
+<text x="28" y="170" font-size="16" >Cachoeirinha</text><text x="372" y="170" font-size="16" text-anchor="end" font-weight="600">R$ 239,33</text><path d="M28 183h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="180.5" width="68.60793333333334" height="5" fill="var(--accent)"/>
+<text x="28" y="224" font-size="14" class="note">Escala · R$ 0–1.200</text>
+<text x="28" y="248" font-size="15" class="note">69 bairros com pelo menos 30 anúncios</text>
+<text x="28" y="267" font-size="15" class="note">e preço médio disponível.</text>
+</svg>

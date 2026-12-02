@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="354" viewBox="0 0 760 354" xml:lang="en" role="img" aria-labelledby="metrics-title" aria-describedby="metrics-desc" font-family="Inter, Arial, sans-serif">
+  <title id="metrics-title">São Paulo rental market overview</title>
+  <desc id="metrics-desc">44,080 listings across 96 neighbourhoods. The average advertised nightly price was R$ 434.33 across 42,541 priced listings. The average review score was 4.78 out of 5 across 38,270 eligible listings.</desc>
+  <style>
+    .value, .note { font-variant-numeric: tabular-nums; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #22252B; stroke: #49505A; }
+      .value, .label { fill: #F8F8FA; }
+      .note, .unit { fill: #BEC4CE; }
+
+    }
+  </style>
+  <g class="cell" data-width="373" data-height="150" transform="translate(0 0)">
+    <rect class="card" x="0.75" y="0.75" width="371.5" height="148.5" rx="20" fill="#F8F8FA" stroke="#E1E2E6" stroke-width="1.5"/>
+    <path d="M28 23h25" stroke="#FF385C" stroke-width="4" stroke-linecap="round"/>
+    <text class="value" x="26" y="82" font-size="61" font-weight="700" letter-spacing="-1.6" fill="#22252B">44,080</text>
+    <text class="label" x="26" y="126" font-size="33" font-weight="600" fill="#22252B">Listings</text>
+  </g>
+  <g class="cell" data-width="373" data-height="150" transform="translate(387 0)">
+    <rect class="card" x="0.75" y="0.75" width="371.5" height="148.5" rx="20" fill="#F8F8FA" stroke="#E1E2E6" stroke-width="1.5"/>
+    <path d="M28 23h25" stroke="#FF385C" stroke-width="4" stroke-linecap="round"/>
+    <text class="value" x="26" y="82" font-size="61" font-weight="700" letter-spacing="-1.6" fill="#22252B">96</text>
+    <text class="label" x="26" y="126" font-size="33" font-weight="600" fill="#22252B">Neighbourhoods</text>
+  </g>
+  <g class="cell" data-width="373" data-height="190" transform="translate(0 164)">
+    <rect class="card" x="0.75" y="0.75" width="371.5" height="188.5" rx="20" fill="#F8F8FA" stroke="#E1E2E6" stroke-width="1.5"/>
+    <path d="M28 23h25" stroke="#FF385C" stroke-width="4" stroke-linecap="round"/>
+    <text class="value" x="26" y="82" font-size="61" font-weight="700" letter-spacing="-1.6" fill="#22252B"><tspan class="unit" font-size="39" fill="#505864">R$</tspan> 434.33</text>
+    <text class="label" x="26" y="126" font-size="33" font-weight="600" fill="#22252B">Listed nightly rate</text>
+    <text class="note" x="26" y="164" font-size="32" fill="#505864">Mean · 42,541 prices</text>
+  </g>
+  <g class="cell" data-width="373" data-height="190" transform="translate(387 164)">
+    <rect class="card" x="0.75" y="0.75" width="371.5" height="188.5" rx="20" fill="#F8F8FA" stroke="#E1E2E6" stroke-width="1.5"/>
+    <path d="M28 23h25" stroke="#FF385C" stroke-width="4" stroke-linecap="round"/>
+    <text class="value" x="26" y="82" font-size="61" font-weight="700" letter-spacing="-1.6" fill="#22252B">4.78 <tspan class="unit" font-size="39" fill="#505864">/ 5</tspan></text>
+    <text class="label" x="26" y="126" font-size="33" font-weight="600" fill="#22252B">Avg. review score</text>
+    <text class="note" x="26" y="164" font-size="32" fill="#505864">38,270 eligible</text>
+  </g>
+</svg>

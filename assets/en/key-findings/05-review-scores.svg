@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="386" viewBox="0 0 400 386" role="img" aria-labelledby="title description" xml:lang="en">
+<title id="title">Similar mean review scores </title><desc id="description">Private room 4.78 · n=4,244. Hotel room 4.78 · n=42. Entire home/apt 4.78 · n=33,799. Shared room 4.72 · n=185. n = eligible listings with a review and a score of 1–5. Each listing counts once.</desc>
+<style>:root{--bg:#F8F8FA;--fg:#22252B;--muted:#505864;--track:#E1E2E6;--accent:#D9274E}@media(prefers-color-scheme:dark){:root{--bg:#22252B;--fg:#F8F8FA;--muted:#BEC4CE;--track:#49505A;--accent:#FF95AA}}text{font-family:Inter,Arial,sans-serif;fill:var(--fg)}.note{fill:var(--muted)}</style>
+<rect x=".5" y=".5" width="399" height="385" rx="14" fill="var(--bg)" stroke="var(--track)"/>
+<text x="28" y="48" font-size="24" font-weight="700">Similar mean review scores</text>
+
+<text x="28" y="81" font-size="15" class="note">Score by room type · scale from 1 to 5</text>
+<text x="28" y="122" font-size="16" >Private room</text><text x="372" y="122" font-size="16" text-anchor="end" font-weight="600">4.78 · n=4,244</text><path d="M28 135h344" stroke="var(--track)" stroke-width="5"/><circle cx="353.08000000000004" cy="135" r="4.5" fill="var(--accent)"/>
+<text x="28" y="170" font-size="16" >Hotel room</text><text x="372" y="170" font-size="16" text-anchor="end" font-weight="600">4.78 · n=42</text><path d="M28 183h344" stroke="var(--track)" stroke-width="5"/><circle cx="353.08000000000004" cy="183" r="4.5" fill="var(--accent)"/>
+<text x="28" y="218" font-size="16" >Entire home/apt</text><text x="372" y="218" font-size="16" text-anchor="end" font-weight="600">4.78 · n=33,799</text><path d="M28 231h344" stroke="var(--track)" stroke-width="5"/><circle cx="353.08000000000004" cy="231" r="4.5" fill="var(--accent)"/>
+<text x="28" y="266" font-size="16" >Shared room</text><text x="372" y="266" font-size="16" text-anchor="end" font-weight="600">4.72 · n=185</text><path d="M28 279h344" stroke="var(--track)" stroke-width="5"/><circle cx="347.91999999999996" cy="279" r="4.5" fill="var(--accent)"/>
+<text x="28" y="320" font-size="14" class="note">Scale · 1–5</text>
+<text x="28" y="344" font-size="15" class="note">n = eligible listings with a review and</text>
+<text x="28" y="363" font-size="15" class="note">a score of 1–5. Each listing counts once.</text>
+</svg>

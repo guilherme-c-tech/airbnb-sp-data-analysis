@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="687" viewBox="0 0 400 687" role="img" aria-labelledby="title description" xml:lang="pt-BR">
+<title id="title">Dez bairros concentram 66,79% da oferta</title><desc id="description">Itaim Bibi 4.671. República 3.837. Jardim Paulista 3.693. Pinheiros 3.020. Moema 2.971. Vila Mariana 2.875. Bela Vista 2.482. Perdizes 2.132. Consolação 1.887. Santo Amaro 1.873. Os dez somam 29.441 de 44.080 anúncios.</desc>
+<style>:root{--bg:#F8F8FA;--fg:#22252B;--muted:#505864;--track:#E1E2E6;--accent:#D9274E}@media(prefers-color-scheme:dark){:root{--bg:#22252B;--fg:#F8F8FA;--muted:#BEC4CE;--track:#49505A;--accent:#FF95AA}}text{font-family:Inter,Arial,sans-serif;fill:var(--fg)}.note{fill:var(--muted)}</style>
+<rect x=".5" y=".5" width="399" height="686" rx="14" fill="var(--bg)" stroke="var(--track)"/>
+<text x="28" y="48" font-size="24" font-weight="700">Dez bairros concentram</text>
+<text x="28" y="79" font-size="24" font-weight="700">66,79% da oferta</text>
+<text x="28" y="113" font-size="15" class="note">Anúncios por bairro</text>
+<text x="28" y="154" font-size="16" >Itaim Bibi</text><text x="372" y="154" font-size="16" text-anchor="end" font-weight="600">4.671</text><path d="M28 167h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="164.5" width="321.3648" height="5" fill="var(--accent)"/>
+<text x="28" y="202" font-size="16" >República</text><text x="372" y="202" font-size="16" text-anchor="end" font-weight="600">3.837</text><path d="M28 215h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="212.5" width="263.9856" height="5" fill="var(--accent)"/>
+<text x="28" y="250" font-size="16" >Jardim Paulista</text><text x="372" y="250" font-size="16" text-anchor="end" font-weight="600">3.693</text><path d="M28 263h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="260.5" width="254.0784" height="5" fill="var(--accent)"/>
+<text x="28" y="298" font-size="16" >Pinheiros</text><text x="372" y="298" font-size="16" text-anchor="end" font-weight="600">3.020</text><path d="M28 311h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="308.5" width="207.776" height="5" fill="var(--accent)"/>
+<text x="28" y="346" font-size="16" >Moema</text><text x="372" y="346" font-size="16" text-anchor="end" font-weight="600">2.971</text><path d="M28 359h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="356.5" width="204.4048" height="5" fill="var(--accent)"/>
+<text x="28" y="394" font-size="16" >Vila Mariana</text><text x="372" y="394" font-size="16" text-anchor="end" font-weight="600">2.875</text><path d="M28 407h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="404.5" width="197.8" height="5" fill="var(--accent)"/>
+<text x="28" y="442" font-size="16" >Bela Vista</text><text x="372" y="442" font-size="16" text-anchor="end" font-weight="600">2.482</text><path d="M28 455h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="452.5" width="170.7616" height="5" fill="var(--accent)"/>
+<text x="28" y="490" font-size="16" >Perdizes</text><text x="372" y="490" font-size="16" text-anchor="end" font-weight="600">2.132</text><path d="M28 503h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="500.5" width="146.6816" height="5" fill="var(--accent)"/>
+<text x="28" y="538" font-size="16" >Consolação</text><text x="372" y="538" font-size="16" text-anchor="end" font-weight="600">1.887</text><path d="M28 551h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="548.5" width="129.8256" height="5" fill="var(--accent)"/>
+<text x="28" y="586" font-size="16" >Santo Amaro</text><text x="372" y="586" font-size="16" text-anchor="end" font-weight="600">1.873</text><path d="M28 599h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="596.5" width="128.8624" height="5" fill="var(--accent)"/>
+<text x="28" y="640" font-size="14" class="note">Escala · 0–5.000</text>
+<text x="28" y="664" font-size="15" class="note">Os dez somam 29.441 de 44.080 anúncios.</text>
+</svg>

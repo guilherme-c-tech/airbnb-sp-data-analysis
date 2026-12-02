@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="290" viewBox="0 0 400 290" role="img" aria-labelledby="title description" xml:lang="en">
+<title id="title">Supply by host profile </title><desc id="description">Multiple listings 32,664 · 74.10%. One listing 11,416 · 25.90%. Base of 44,080 listings. Hosts are grouped by their listing count in this snapshot.</desc>
+<style>:root{--bg:#F8F8FA;--fg:#22252B;--muted:#505864;--track:#E1E2E6;--accent:#D9274E}@media(prefers-color-scheme:dark){:root{--bg:#22252B;--fg:#F8F8FA;--muted:#BEC4CE;--track:#49505A;--accent:#FF95AA}}text{font-family:Inter,Arial,sans-serif;fill:var(--fg)}.note{fill:var(--muted)}</style>
+<rect x=".5" y=".5" width="399" height="289" rx="14" fill="var(--bg)" stroke="var(--track)"/>
+<text x="28" y="48" font-size="24" font-weight="700">Supply by host profile</text>
+
+<text x="28" y="81" font-size="15" class="note">Listings by host portfolio size</text>
+<text x="28" y="122" font-size="16" >Multiple listings</text><text x="372" y="122" font-size="16" text-anchor="end" font-weight="600">32,664 · 74.10%</text><path d="M28 135h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="132.5" width="254.90399999999997" height="5" fill="var(--accent)"/>
+<text x="28" y="170" font-size="16" >One listing</text><text x="372" y="170" font-size="16" text-anchor="end" font-weight="600">11,416 · 25.90%</text><path d="M28 183h344" stroke="var(--track)" stroke-width="5"/><rect x="28" y="180.5" width="89.096" height="5" fill="var(--accent)"/>
+<text x="28" y="224" font-size="14" class="note">Scale · 0–100%</text>
+<text x="28" y="248" font-size="15" class="note">Base of 44,080 listings. Hosts are grouped</text>
+<text x="28" y="267" font-size="15" class="note">by their listing count in this snapshot.</text>
+</svg>
