@@ -129,7 +129,7 @@ Em 2026-12-01, os valores exportados foram comparados com a tabela analítica, c
 | Registros excedentes no CSV | 0 |
 | Correspondência integral dos registros | Confirmada |
 
-A verificação confirma a correspondência entre a tabela e o CSV atuais. A reprodução do pipeline em um ambiente limpo ainda será testada na T5.
+A verificação confirma a correspondência integral entre a tabela SQLite e o CSV exportado, incluindo a multiplicidade dos registros. O pipeline automatizado foi executado com novos arquivos de saída, preservando os resultados das sete consultas SQL utilizadas na validação de regressão.
 
 ## 8. Conclusão
 

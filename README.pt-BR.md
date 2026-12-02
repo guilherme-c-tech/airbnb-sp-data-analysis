@@ -14,7 +14,7 @@ Desenvolvido em português brasileiro, o relatório interativo usa filtros e med
 
 [![Visão geral do relatório original](assets/dashboard-overview.png)](dashboard/airbnb-sp-report.pdf)
 
-[Abrir relatório completo (PDF)](dashboard/airbnb-sp-report.pdf) · [Explorar dados tratados (CSV)](data/processed/listings_clean.csv)
+[Abrir relatório completo (PDF)](dashboard/airbnb-sp-report.pdf) · [Baixar arquivo Power BI (PBIX)](dashboard/airbnb-sp-analysis.pbix) · [Explorar dados tratados (CSV)](data/processed/listings_clean.csv)
 
 ## Principais resultados
 
@@ -42,12 +42,12 @@ A diferença entre a maior e a menor nota média, após arredondamento, é de ap
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/pt-br/data-pipeline-mobile.svg">
-  <img src="assets/pt-br/data-pipeline.svg" alt="Inside Airbnb, ingestão em SQLite, transformação SQL, exportação de CSV e Power BI. Fonte pública no GitHub planejada.">
+  <img src="assets/pt-br/data-pipeline.svg" alt="Inside Airbnb, ingestão em SQLite, transformação SQL, exportação de CSV e Power BI. O Power BI importa o CSV público do GitHub.">
 </picture>
 
 O pipeline em Python automatiza a ingestão, a transformação em SQL no SQLite, as verificações de qualidade e a exportação do CSV. Na ingestão, a tabela intermediária é validada antes de substituir a tabela bruta, dentro da mesma transação. Na exportação, a reconciliação confere cada linha com o SQLite, inclusive as repetições. A verificação de regressão confirmou os mesmos resultados nas sete consultas SQL após a refatoração.
 
-A base analítica exclui identificadores diretos. O modelo semântico do Power BI organiza 27 medidas DAX por finalidade, incluindo indicadores, rankings e rótulos dinâmicos do relatório.
+O Power Query importa o [CSV público](data/processed/listings_clean.csv) do GitHub por uma conexão Web com autenticação anônima. A base analítica exclui identificadores diretos. O modelo semântico do Power BI organiza 27 medidas DAX por finalidade, incluindo indicadores, rankings e rótulos dinâmicos do relatório.
 
 ![44.080 linhas preservadas, de 90 para 7 campos. Reconciliação SQLite–CSV, 7 consultas de regressão e 28 comparações SQL–BI coincidentes.](assets/pt-br/data-quality.svg)
 
@@ -81,5 +81,7 @@ Os documentos técnicos estão em português brasileiro.
 ## Fonte e atribuição
 
 Dados do [Inside Airbnb](https://insideairbnb.com/get-the-data/), coletados em São Paulo em 16, 17 e 19 de setembro de 2026, sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O CSV distribuído contém campos selecionados e tratados e métricas derivadas de anfitriões. Consulte as [datas e hashes de integridade (SHA-256)](docs/fontes.md) e as [políticas da fonte](https://insideairbnb.com/data-policies/).
+
+O código original do projeto está sob a licença [MIT](LICENSE); a base distribuída está sob [CC BY 4.0](DATA_LICENSE.md).
 
 Projeto de portfólio independente, sem afiliação ou endosso do Airbnb ou do Inside Airbnb.

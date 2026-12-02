@@ -14,7 +14,7 @@ Developed in Brazilian Portuguese, the interactive Power BI report uses filters 
 
 [![Overview of the original report in Brazilian Portuguese](assets/dashboard-overview.png)](dashboard/airbnb-sp-report.pdf)
 
-[Open full report (PDF, Brazilian Portuguese)](dashboard/airbnb-sp-report.pdf) · [Explore the processed data (CSV)](data/processed/listings_clean.csv)
+[Open full report (PDF, Brazilian Portuguese)](dashboard/airbnb-sp-report.pdf) · [Download Power BI file (PBIX)](dashboard/airbnb-sp-analysis.pbix) · [Explore the processed data (CSV)](data/processed/listings_clean.csv)
 
 ## Five market findings
 
@@ -42,12 +42,12 @@ The rounded category means span just 0.06 points. The hotel-room mean draws on 4
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/en/data-pipeline-mobile.svg">
-  <img src="assets/en/data-pipeline.svg" alt="Inside Airbnb, SQLite ingestion, SQL transformation, CSV export and Power BI. A public GitHub source is planned.">
+  <img src="assets/en/data-pipeline.svg" alt="Inside Airbnb, SQLite ingestion, SQL transformation, CSV export and Power BI. The Power BI report imports the public CSV from GitHub.">
 </picture>
 
 Python orchestrates ingestion, SQL transformations in SQLite, quality checks and CSV export. Ingestion validates a staging table before replacing the raw table within the same transaction. The export reconciles every row with SQLite, including repeated rows. Regression checks confirmed that all seven SQL queries returned the same results after refactoring.
 
-The analytical dataset omits direct identifiers. The Power BI semantic model groups 27 DAX measures by purpose, including indicators, rankings and dynamic report labels.
+Power Query imports the [public CSV](data/processed/listings_clean.csv) from GitHub through an anonymous Web connection. The analytical dataset omits direct identifiers. The Power BI semantic model groups 27 DAX measures by purpose, including indicators, rankings and dynamic report labels.
 
 ![44,080 rows retained and 90 fields reduced to seven. SQLite–CSV reconciliation, seven matching regression queries and 28 matching SQL–BI comparisons.](assets/en/data-quality.svg)
 
@@ -81,5 +81,7 @@ The technical notes are in Brazilian Portuguese.
 ## Source and attribution
 
 Data from [Inside Airbnb](https://insideairbnb.com/get-the-data/), collected in São Paulo on 16, 17 and 19 September 2026, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The distributed CSV contains selected and cleaned fields and derived host metrics. See the [collection dates and checksums](docs/fontes.md) and [source policies](https://insideairbnb.com/data-policies/).
+
+Original project code is licensed under [MIT](LICENSE); the distributed dataset is covered by [CC BY 4.0](DATA_LICENSE.md).
 
 Independent portfolio project with no affiliation with or endorsement from Airbnb or Inside Airbnb.

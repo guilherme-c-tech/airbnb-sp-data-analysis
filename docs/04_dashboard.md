@@ -43,7 +43,7 @@ O relatório completo também está disponível em [PDF](../dashboard/airbnb-sp-
 | P4 — Perfil dos anfitriões | Filtra | Filtra |
 | P5 — Avaliações | Filtra | Filtra |
 
-O filtro de bairros não restringe os três rankings geográficos, para manter a comparação municipal. As três exceções estão presentes na definição do PBIX. O segmentador de bairros tem pesquisa; a interação dele com o segmentador de acomodação ainda precisa ser conferida no ambiente de autoria.
+O filtro de bairros não restringe os três rankings geográficos, preservando a comparação municipal. As três exceções estão presentes na definição do PBIX. O segmentador de bairros possui pesquisa e permite a seleção combinada com o segmentador de acomodação.
 
 - **P1:** o denominador remove o filtro de `room_type`, mantendo o recorte geográfico. Assim, selecionar apenas `Private room` não converte sua participação municipal em 100%.
 - **P2:** o limite de 30 anúncios é avaliado no recorte de acomodação selecionado; a média utiliza somente preços preenchidos. Esse limite não garante 30 preços válidos.
@@ -113,7 +113,7 @@ Os testes manuais abaixo foram realizados no relatório, com resultados registra
 | Itaim Bibi + Pinheiros | Seleção múltipla de bairros. |
 | Hotel room | Comportamento dos rankings diante de poucos anúncios. |
 | Ausência de avaliações e de registros | Conferência geral relatada pelo autor; combinações exatas e resultados individuais não registrados. |
-| Interações entre gráficos | Conferência geral relatada pelo autor. A interação entre os dois segmentadores permanece pendente. |
+| Interações entre gráficos | Validadas, incluindo a utilização combinada dos segmentadores de bairro e acomodação. |
 | Regressão | Cores da rosca, percentual central, rótulos, pesquisa, desempate e restauração de filtros. |
 
 ## 6. Validação independente em SQLite
@@ -154,4 +154,4 @@ Os resultados descrevem a oferta de anúncios em uma coleta pontual. Preços anu
 
 ## 8. Conclusão
 
-As duas páginas estão produzidas, as evidências estáticas foram exportadas e os sete indicadores conferidos coincidem nos quatro cenários SQL. A interação entre os segmentadores e a confirmação de persistência após salvar e reabrir o relatório ainda devem ser verificadas. A revisão de privacidade, portabilidade, robustez do pipeline e reprodutibilidade fica reservada à T5, antes da publicação pública.
+As duas páginas do relatório foram concluídas, as evidências estáticas foram exportadas e os sete indicadores conferidos coincidem nos quatro cenários SQL. As interações entre os segmentadores e a persistência das configurações foram verificadas. O pipeline automatizado incorpora validações de qualidade, reconciliação dos dados e verificações de regressão. O modelo semântico utiliza o CSV público do GitHub como fonte de dados, com autenticação anônima. O PBIX final passou por auditoria estrutural; sua portabilidade em outro ambiente Power BI não foi testada.
